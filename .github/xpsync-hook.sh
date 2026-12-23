@@ -4,7 +4,8 @@
 # work; the workflow pushes the branch and the sync opens a PR when the branch
 # ends up ahead of the default branch. Must stay cheap and idempotent — it runs
 # on every xpsync trigger (schedule, push to xpsync, workflow_dispatch).
-# Keep it token-free: unauthenticated GitHub API is fine for a daily check.
+# Use GH_TOKEN (already in the job env) for API calls — unauthenticated
+# requests share the runner egress IP's 60/hr limit and flake with 403s.
 set -euo pipefail
 UPSTREAM=Kitware/CMake
 
@@ -27,8 +28,7 @@ else:  # 'newer' NEW OLD: exit 0 if NEW > OLD
     sys.exit(0 if key(sys.argv[2]) > key(sys.argv[3]) else 1)
 PY
 
-latest=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM}/releases" \
-  | python3 -c "import json,sys; print('\n'.join(r['tag_name'] for r in json.load(sys.stdin)))" \
+latest=$(gh api "repos/${UPSTREAM}/releases" --jq '.[].tag_name' \
   | python3 /tmp/vkey.py max)
 echo "upstream latest: ${latest}"
 python3 /tmp/vkey.py newer "${latest}" "v${cur}" || { echo "already up to date"; exit 0; }
