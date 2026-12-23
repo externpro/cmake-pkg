@@ -64,3 +64,5 @@ printf '{\n  "message": "xpro version %s tag",\n  "tag": "%s"\n}\n' "${xptag#xpv
 
 git add CMakeLists.txt .github/release-tag.json
 git commit -m "cmake ${new} repackage .tar.gz as .rpm"
+# request release:tag on the sync PR — a version bump should mint a tag on merge
+echo "pr_labels=release:tag" >> "${GITHUB_OUTPUT}"
