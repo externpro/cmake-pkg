@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 4.4)
 set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Build configuration")
-project(cmake-pkg VERSION 4.5.1 LANGUAGES CXX)
+project(cmake-pkg VERSION 4.5.2 LANGUAGES CXX)
 set(RC "")
-# https://github.com/Kitware/CMake/releases/tag/v4.5.1
-# https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-aarch64.tar.gz
-# https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1-linux-x86_64.tar.gz
-set(sha_aarch64 3bec208f11ed96c173032eeaf97937c54dd246acefee22acd7794a6b4e70d536)
-set(sha_x86_64 83b71181fb62b4fe8f26067a9321448572e7a43bd04ff6c7f54a24c33698f16d)
+# https://github.com/Kitware/CMake/releases/tag/v4.5.2
+# https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-linux-aarch64.tar.gz
+# https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2-linux-x86_64.tar.gz
+set(sha_aarch64 293b43e1be5c99147cdbe5eac3b217991df9da70657f45f04bf017d809faf553)
+set(sha_x86_64 0a00a79ae6bf9f829d9b88a9b1a770db7a5d6fc188cc18cdec698916ec9c257a)
 set(REPO https://github.com/Kitware/CMake)
 string(TOLOWER ${CMAKE_SYSTEM_NAME} os)
 if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|amd64|AMD64)$")
